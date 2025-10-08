@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Press Start 2P", sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* evita rolagem no celular */
+  touch-action: none; /* evita zoom e gestos acidentais */
+  background-color: #121212;
+}
+
+canvas {
+  display: block;
+  background-color: #121212;
+  width: 100vw; /* ocupa toda a largura da tela */
+  height: 100vh; /* ocupa toda a altura da tela */
+  object-fit: contain;
+}
+
+/* Telas de início e game over */
+.screen {
+  width: 100%;
+  height: 100dvh;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  padding: 10px;
+}
+
+.screen h1 {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.screen span {
+  font-size: clamp(0.4rem, 2vw, 0.6rem);
+  color: #aaa;
+  margin-top: auto;
+  margin-bottom: 20px;
+  text-decoration: underline;
+}
+
+.start-screen > div {
+  margin-top: auto;
+}
+
+.button-play,
+.button-restart {
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  background-color: #ddd;
+  display: block;
+  margin: 20px auto 0;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.button-play:hover,
+.button-restart:hover {
+  background-color: #fff;
+  transform: scale(1.05);
+}
+
+/* Efeito de zoom do "game over" */
+.game-over {
+  scale: 0;
+  animation: zoom 1.5s ease-in-out forwards;
+}
+
+/* Pontuação */
+.score-ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  color: #fff;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  text-transform: uppercase;
+  font-size: clamp(0.6rem, 2vw, 1rem);
+  display: none;
+}
+
+.score-ui > div {
+  display: flex;
+  justify-content: space-between;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* Animação de zoom */
+@keyframes zoom {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* ===== BOTÃO DE PAUSA ===== */
+.pause-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #121212;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: clamp(0.7rem, 3vw, 1rem);
+  cursor: pointer;
+  z-index: 1000; /* fica por cima do canvas */
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.pause-btn:hover {
+  background-color: #fff;
+  transform: scale(1.05);
+}
+
+/* Adaptações específicas para telas pequenas */
+@media (max-width: 600px) {
+  .button-play,
+  .button-restart {
+    padding: 12px 18px;
+  }
+
+  .score-ui {
+    padding: 15px;
+  }
+
+  .pause-btn {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+}
+
+/* Botão de pausa (topo direito) */
+.pause-button {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #121212;
+  border: none;
+  font-size: 1.5rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pause-button:hover {
+  background-color: #fff;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .pause-button {
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+  }
+}
